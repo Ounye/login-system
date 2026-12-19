@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Login System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <span aria-hidden="true">☾</span>
+      <span class="theme-toggle-label">Dark mode</span>
+    </button>
+
+    <section class="auth-card" aria-labelledby="app-title">
+      <header class="card-header">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <p class="eyebrow">YOUR SPACE, SECURED</p>
+        <h1 id="app-title">Welcome back</h1>
+        <p class="header-copy" id="screen-description">Sign in to continue to your account.</p>
+      </header>
+
+      <div class="notice notice-error" id="general-error" role="alert" hidden></div>
+      <div class="notice notice-success" id="general-success" role="status" hidden></div>
+
+      <section class="screen" id="login-screen" aria-labelledby="login-title">
+        <h2 class="visually-hidden" id="login-title">Log in</h2>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" placeholder="you@example.com"
+              autocomplete="username" inputmode="email" aria-describedby="login-email-error" required>
+            <p class="field-error" id="login-email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-control">
+              <input id="login-password" name="password" type="password" placeholder="Enter your password"
+                autocomplete="current-password" aria-describedby="login-password-error" required>
+              <button class="password-toggle" type="button" data-password-toggle="login-password"
+                aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+            <p class="field-error" id="login-password-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label" for="remember-me">
+              <input id="remember-me" name="remember" type="checkbox">
+              <span>Remember me</span>
+            </label>
+          </div>
+
+          <p class="lock-message" id="lock-message" role="status" aria-live="polite" hidden></p>
+          <button class="primary-button submit-button" id="login-submit" type="submit" disabled>
+            <span class="button-spinner" aria-hidden="true"></span>
+            <span class="button-label">Log in</span>
+          </button>
+        </form>
+
+        <p class="switch-prompt">New here? <button class="text-button" type="button" data-show-screen="signup">Create an account</button></p>
+      </section>
+
+      <section class="screen" id="signup-screen" aria-labelledby="signup-title" hidden>
+        <h2 class="visually-hidden" id="signup-title">Create an account</h2>
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="signup-name">Full name</label>
+            <input id="signup-name" name="name" type="text" placeholder="e.g. Alex Morgan"
+              autocomplete="name" aria-describedby="signup-name-error" required>
+            <p class="field-error" id="signup-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="signup-email">Email address</label>
+            <input id="signup-email" name="email" type="email" placeholder="you@example.com"
+              autocomplete="email" inputmode="email" aria-describedby="signup-email-error" required>
+            <p class="field-error" id="signup-email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <div class="password-control">
+              <input id="signup-password" name="password" type="password" placeholder="At least 8 characters"
+                autocomplete="new-password" aria-describedby="signup-password-error password-strength-text" required>
+              <button class="password-toggle" type="button" data-password-toggle="signup-password"
+                aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+            <p class="field-error" id="signup-password-error" aria-live="polite"></p>
+            <div class="strength-meter" aria-live="polite">
+              <div class="strength-track" role="meter" aria-label="Password strength" aria-valuemin="0"
+                aria-valuemax="6" aria-valuenow="0" id="strength-meter">
+                <span class="strength-fill" id="strength-fill"></span>
+              </div>
+              <span class="strength-label" id="password-strength-text">Password strength</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="signup-confirm">Confirm password</label>
+            <div class="password-control">
+              <input id="signup-confirm" name="confirm" type="password" placeholder="Re-enter your password"
+                autocomplete="new-password" aria-describedby="signup-confirm-error" required>
+              <button class="password-toggle" type="button" data-password-toggle="signup-confirm"
+                aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+            <p class="field-error" id="signup-confirm-error" aria-live="polite"></p>
+          </div>
+
+          <button class="primary-button submit-button" id="signup-submit" type="submit" disabled>
+            <span class="button-label">Create account</span>
+          </button>
+        </form>
+
+        <p class="switch-prompt">Already have an account? <button class="text-button" type="button" data-show-screen="login">Log in</button></p>
+      </section>
+
+      <section class="screen dashboard" id="dashboard-screen" aria-labelledby="dashboard-title" hidden>
+        <div class="dashboard-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">YOU'RE SIGNED IN</p>
+        <h2 id="dashboard-title">Welcome, <span id="dashboard-name"></span></h2>
+        <p class="dashboard-copy">Your account is ready whenever you are.</p>
+        <dl class="account-details">
+          <div>
+            <dt>Email address</dt>
+            <dd id="dashboard-email"></dd>
+          </div>
+          <div>
+            <dt>Logged in</dt>
+            <dd id="dashboard-login-time"></dd>
+          </div>
+        </dl>
+        <button class="primary-button logout-button" id="logout-button" type="button">Log out</button>
+      </section>
+
+      <footer class="card-footer">Simple sign-in, a little more peace of mind.</footer>
+    </section>
+    <p class="page-note">A simple, private-feeling place to get started.</p>
+  </main>
+</body>
+</html>
